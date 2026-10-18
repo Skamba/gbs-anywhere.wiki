@@ -60,7 +60,7 @@ If your grinder offers them, two more settings are worth a look:
 
 ### Enter the shot on your phone
 
-<img src="https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/enter-shot.gif" width="390" alt="Grind, press the E64 WS knob, enter a measured time and weight, send the shot, and review the result.">
+<img src="https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/enter-shot.webp" width="390" alt="Grind, press the E64 WS knob, enter a measured time and weight, send the shot, and review the result.">
 
 [View a still image](https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/enter-shot.png).
 

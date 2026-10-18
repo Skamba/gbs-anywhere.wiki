@@ -4,10 +4,12 @@ example `http://192.168.1.20/`, and add it to your home screen.
 
 These recordings follow `main` (the redesigned app in `nightly` until the
 next release; see [Which version](Installation#which-version)). They show
-the real app at **390 × 844 px**, with captions below the app and a green tap
-indicator. Grinder traffic and shot readings are simulated. No real
-account or device details are used. Each GIF loops and has a still image
-link; the written steps contain the same instructions.
+the real app at a phone viewport of **390 × 844 px**, captured at **2×**
+resolution. The animations use lossless WebP, displayed at 390 px wide;
+the PNG stills are also captured at 2×. Captions sit below the app, and a
+green indicator shows each tap. Grinder traffic and shot readings are
+simulated. No real account or device details are used. Each animation loops
+and has a still image link; the written steps contain the same instructions.
 
 Set up your [E64 WS](E64-WS) or [E65/E80 GbS](E65-and-E80-GbS) first.
 Typing a shot by hand needs no integration.
@@ -22,7 +24,7 @@ Typing a shot by hand needs no integration.
 3. Tap **Send**. Wait for step 3 to finish, then open it to review the
    result. The grinder adjusts for the next shot.
 
-<img src="https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/enter-shot.gif" width="390" alt="Enter a measured shot time and cup weight, tap Send, wait, and open step 3 to review the result.">
+<img src="https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/enter-shot.webp" width="390" alt="Enter a measured shot time and cup weight, tap Send, wait, and open step 3 to review the result.">
 
 [View a still image](https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/enter-shot.png).
 
@@ -58,7 +60,7 @@ adjusts too much or not at all, see the troubleshooting for the
 3. The grinder skips this shot and keeps its grind setting. Grind again
    when you are ready for the next one.
 
-<img src="https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/abort-shot.gif" width="390" alt="Tap Abort shot, confirm the action, and see the shot marked aborted.">
+<img src="https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/abort-shot.webp" width="390" alt="Tap Abort shot, confirm the action, and see the shot marked aborted.">
 
 [View a still image](https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/abort-shot.png).
 
@@ -82,7 +84,7 @@ tap it for the details.
 2. Tap an outcome chip to hide that kind of shot; tap it again to show it.
    Filtering does not delete shots.
 
-<img src="https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/history.gif" width="390" alt="Open History and toggle the Aborted filter to hide and show aborted shots.">
+<img src="https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/history.webp" width="390" alt="Open History and toggle the Aborted filter to hide and show aborted shots.">
 
 [View a still image](https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/history.png).
 
@@ -124,7 +126,7 @@ Status has one card for each part of gbs-anywhere:
    Enter or leave the field to save.
 3. The new window takes effect immediately, including for an open shot.
 
-<img src="https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/shot-window.gif" width="390" alt="Open Status, increase the shot window by 15 seconds, type 4:00, and press Enter to save.">
+<img src="https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/shot-window.webp" width="390" alt="Open Status, increase the shot window by 15 seconds, type 4:00, and press Enter to save.">
 
 [View a still image](https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/shot-window.png).
 
@@ -142,7 +144,7 @@ Under **Status → Settings → Appearance**, choose **System**, **Light** or
 **Dark**. System follows your device. This choice stays on this device;
 it does not change the appearance on someone else's phone.
 
-<img src="https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/appearance.gif" width="390" alt="Switch from System to Dark, then Light, and back to System in Appearance.">
+<img src="https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/appearance.webp" width="390" alt="Switch from System to Dark, then Light, and back to System in Appearance.">
 
 [View a still image](https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/appearance.png).
 
@@ -181,7 +183,7 @@ Under **Status → Machine integrations**, tap the green **+** and choose:
 - [La Marzocco cloud](La-Marzocco-cloud#open-and-fill-in-the-setup-form) for a connected machine's coffee log.
 - [Half Decent Scale](Half-Decent-Scale#add-the-scale-on-your-phone) for time from first drops and weight over WiFi.
 
-Each page has a setup GIF. Those recordings stop before **Add** and use
+Each page has a setup animation. Those recordings stop before **Add** and use
 example details. On your setup, add your own details and wait for the
 integration card to say **Ready**. If an integration is not working, or has
 not reported the shot a minute after it should have ended, the app shows
@@ -209,7 +211,7 @@ happens to the flags afterwards.
    replace IP addresses with placeholders. Review the copy for other
    personal details before posting it in a public issue.
 
-<img src="https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/view-log.gif" width="390" alt="Open Log on Status, review recent activity, toggle Warnings only, and restore all lines in dark mode.">
+<img src="https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/view-log.webp" width="390" alt="Open Log on Status, review recent activity, toggle Warnings only, and restore all lines in dark mode.">
 
 [View a still image](https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/view-log.png).
 

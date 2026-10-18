@@ -26,7 +26,7 @@ The full reference is the integration's
 
 ### Open and fill in the setup form
 
-<img src="https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/la-marzocco-setup.gif" width="390" alt="Open Status, choose La Marzocco cloud, and fill in the account form.">
+<img src="https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/la-marzocco-setup.webp" width="390" alt="Open Status, choose La Marzocco cloud, and fill in the account form.">
 
 [View a still image](https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/la-marzocco-setup.png).
 

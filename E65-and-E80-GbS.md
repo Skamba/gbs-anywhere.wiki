@@ -26,7 +26,7 @@ Then either:
 - start gbs-anywhere with it: `-e GRINDER_HOST=192.168.1.30` before the image
   name in Docker, or `--grinder 192.168.1.30` from source.
 
-<img src="https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/grinder-address.gif" width="390" alt="Open Status, change Grinder IP address, and enter the E65 or E80 grinder address.">
+<img src="https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/grinder-address.webp" width="390" alt="Open Status, change Grinder IP address, and enter the E65 or E80 grinder address.">
 
 [View a still image](https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/grinder-address.png).
 
@@ -103,7 +103,7 @@ shot is coming.
    [integration](App-guide#add-an-optional-integration) report it.
 4. The grinder adjusts its grind setting for the next shot.
 
-The [shot-entry GIF](App-guide#send-a-shot) shows the same time, weight and
+The [shot-entry animation](App-guide#send-a-shot) shows the same time, weight and
 **Send** controls. It uses an E64 WS: skip its knob-press step on the
 E65/E80 GbS. Your app timer starts after the grind instead.
 

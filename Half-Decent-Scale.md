@@ -31,7 +31,7 @@ The full reference is the integration's
 
 ### Add the scale on your phone
 
-<img src="https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/half-decent-setup.gif" width="390" alt="Open Status, tap the green plus, choose Half Decent Scale, and enter the scale address.">
+<img src="https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/half-decent-setup.webp" width="390" alt="Open Status, tap the green plus, choose Half Decent Scale, and enter the scale address.">
 
 [View a still image](https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/half-decent-setup.png).
 
