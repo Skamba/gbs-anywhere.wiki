@@ -1,5 +1,7 @@
 **[Home](Home)**
 
+[Installation](Installation)
+
 [App guide · GIF walkthroughs](App-guide)
 
 **Grinders**

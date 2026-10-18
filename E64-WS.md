@@ -3,7 +3,7 @@ every 2 seconds. gbs-anywhere answers those polls in the Xenia's place, so
 the grinder's menus and messages say "Xenia" when they mean gbs-anywhere.
 
 Works with every gbs-anywhere release. Install it first: see
-[Home](Home#install).
+[Installation](Installation).
 
 ## Connect the grinder
 
@@ -46,7 +46,7 @@ A blue chain icon on the recipe means GbS is active.
    timer starts at the knob press.
 4. Time the shot from pump start (always use the same timer), weigh the
    cup, and enter both in the app. Tap **Send**. Or let an
-   [integration](Home#optional-report-shots-without-typing) report it.
+   [integration](App-guide#add-an-optional-integration) report it.
 5. The grinder shows its new grind setting. Step 3 in the app says whether
    the shot was too fast or too slow for the recipe.
 

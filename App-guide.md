@@ -3,8 +3,8 @@ Open `http://<computer's IP>/` on the same network as gbs-anywhere, for
 example `http://192.168.1.20/`.
 
 These recordings follow `main` (the redesigned app in `nightly` until the
-next release; see [Which version](Home#which-version)). They show the real
-app at **390 × 844 px**, with captions below the app and a green tap
+next release; see [Which version](Installation#which-version)). They show
+the real app at **390 × 844 px**, with captions below the app and a green tap
 indicator. Grinder traffic and shot readings are simulated. No real
 account or device details are used. Each GIF loops and has a still image
 link; the written steps contain the same instructions.
@@ -102,8 +102,10 @@ Under **Status → Machine integrations**, tap the green **+** and choose:
 
 Each page has a setup GIF. Those recordings stop before **Add** and use
 example details. On your setup, add your own details and wait for the
-integration card to say **Ready**. If an integration is not working, the
-app shows the fields to report your shot by hand.
+integration card to say **Ready**. If an integration is not working, or has
+not reported the shot a minute after it should have ended, the app shows
+the fields to enter it yourself. Whichever report arrives first wins, also
+when several integrations run at once.
 
 To update an integration added in the app, open its card's ⋮ menu →
 **Edit**, change the fields and tap **Save**. Leaving Password empty keeps

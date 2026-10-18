@@ -9,7 +9,7 @@ Tested with the E65W GbS; the other models offer the same option.
 > **Needs the `nightly` image** (`ghcr.io/skamba/gbs-anywhere:nightly`)
 > until the next release. Release 0.2.1 and earlier support the E64 WS only.
 
-Install it first: see [Home](Home#install).
+Install it first: see [Installation](Installation).
 
 ## Give gbs-anywhere the grinder's address
 
@@ -81,7 +81,7 @@ shot is coming.
    its timer.
 3. Pull the shot. Time it from pump start (always use the same timer),
    weigh the cup, and enter both in the app. Tap **Send**. Or let an
-   [integration](Home#optional-report-shots-without-typing) report it.
+   [integration](App-guide#add-an-optional-integration) report it.
 4. The grinder adjusts its grind setting for the next shot.
 
 The [shot-entry GIF](App-guide#send-a-shot) shows the same time, weight and
