@@ -1,5 +1,7 @@
 **[Home](Home)**
 
+[App guide · GIF walkthroughs](App-guide)
+
 **Grinders**
 - [E64 WS](E64-WS)
 - [E65 and E80 GbS](E65-and-E80-GbS)

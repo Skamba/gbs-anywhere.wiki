@@ -29,6 +29,19 @@ The full reference is the integration's
 5. The card turns **Ready** once gbs-anywhere has found the scale. It shows
    the scale's address and firmware.
 
+### Add the scale on your phone
+
+<img src="https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/half-decent-setup.gif" width="390" alt="Open Status, tap the green plus, choose Half Decent Scale, and enter the scale address.">
+
+[View a still image](https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/half-decent-setup.png).
+
+The example `192.168.1.40` must be replaced with your scale's address.
+The recording stops before **Add** and does not contact a scale. On your
+own setup, tap **Add**, then wait for the card to say **Ready**.
+
+To change a saved scale address later, use the card's ⋮ menu → **Edit**,
+enter the new address and tap **Save**.
+
 Or start gbs-anywhere with it, in Docker:
 
 ```sh

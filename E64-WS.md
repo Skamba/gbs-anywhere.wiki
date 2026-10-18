@@ -18,6 +18,11 @@ Works with every gbs-anywhere release. Install it first: see
    **Ready**, and **System status** on the Start tab lists **Grinder
    connected**.
 
+![E64 WS menu path: Settings, Connectivity, Machine To Machine, Enable Xenia, Configuration, then enter the computer address.](https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/e64-menu.svg)
+
+*Menu guide; these are the grinder's menu names, not a recording of its
+display.*
+
 Leave **Grinder IP address** under Status → Settings empty. That setting is
 for the E65/E80 GbS only.
 
@@ -44,6 +49,20 @@ A blue chain icon on the recipe means GbS is active.
    [integration](Home#optional-report-shots-without-typing) report it.
 5. The grinder shows its new grind setting. Step 3 in the app says whether
    the shot was too fast or too slow for the recipe.
+
+### Enter the shot on your phone
+
+<img src="https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/enter-shot.gif" width="390" alt="Grind, press the E64 WS knob, enter a measured time and weight, send the shot, and review the result.">
+
+[View a still image](https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/enter-shot.png).
+
+The recording uses a simulated E64 WS and example readings of **28 s**
+and **36 g**. Enter what you measured. The app timer measures time since
+the knob press; it does not replace the pump-start time you enter.
+
+For [aborting a shot](App-guide#abort-a-shot),
+[history](App-guide#review-shot-history) and
+[settings](App-guide#change-the-shot-window), see the App guide.
 
 Things to know:
 

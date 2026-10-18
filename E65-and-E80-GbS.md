@@ -22,6 +22,14 @@ Then either:
 - start gbs-anywhere with it: `-e GRINDER_HOST=192.168.1.30` before the image
   name in Docker, or `--grinder 192.168.1.30` from source.
 
+<img src="https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/grinder-address.gif" width="390" alt="Open Status, change Grinder IP address, and enter the E65 or E80 grinder address.">
+
+[View a still image](https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/grinder-address.png).
+
+The example `192.168.1.30` must be replaced with your grinder's address.
+The recording stops before **Save**. On your own setup, tap **Save**, then
+follow the pairing steps below. E64 WS owners leave this field empty.
+
 An address set in the app is saved and wins over `GRINDER_HOST` from then
 on. A new address takes effect at once and keeps the pairing. Removing it
 stops gbs-anywhere from talking to the grinder.
@@ -48,6 +56,11 @@ stops gbs-anywhere from talking to the grinder.
 7. The Generic WiFi entry is now called **gbs-anywhere**, and the app shows
    the grinder as **Ready** under Status.
 
+![Pairing checklist: enable Generic WiFi and select Grouphead 1, save the grinder address in the app, start pairing on the grinder, match the code, accept pairing, and check Ready in the app.](https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/e65-pairing.svg)
+
+*Pairing checklist; the code shown by your own app is the one to match on
+your grinder. This is a diagram, not a recording of the grinder display.*
+
 The pairing is saved next to the settings file (`grinder-pairing.json` in
 `/data`), so a restart needs no new pairing, and neither does a new address
 for the grinder.
@@ -70,6 +83,10 @@ shot is coming.
    weigh the cup, and enter both in the app. Tap **Send**. Or let an
    [integration](Home#optional-report-shots-without-typing) report it.
 4. The grinder adjusts its grind setting for the next shot.
+
+The [shot-entry GIF](App-guide#send-a-shot) shows the same time, weight and
+**Send** controls. It uses an E64 WS: skip its knob-press step on the
+E65/E80 GbS. Your app timer starts after the grind instead.
 
 Things to know:
 

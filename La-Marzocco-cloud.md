@@ -24,8 +24,20 @@ The full reference is the integration's
 5. The integration's card turns **Ready** once it has logged in and found
    the machine.
 
-Settings added in the app are saved in `/data`, password included, and never
-sent back out by the API. The card's ⋮ menu has **Delete**.
+### Open and fill in the setup form
+
+<img src="https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/la-marzocco-setup.gif" width="390" alt="Open Status, choose La Marzocco cloud, and fill in the account form.">
+
+[View a still image](https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/la-marzocco-setup.png).
+
+The recording uses example details and stops before **Add**; it does not
+log in. Enter your own La Marzocco Home details, add a serial number only
+if needed, then tap **Add** and wait for **Ready**.
+
+Settings added in the app are saved in `/data`, password included. Passwords
+are never sent back out by the API. Use the card's ⋮ menu → **Edit** to
+change the settings; leave Password empty to keep the saved password.
+**Delete** removes the integration and its saved settings.
 
 Or start gbs-anywhere with it, in Docker:
 
@@ -42,7 +54,7 @@ docker run -d --name gbs-anywhere --restart unless-stopped \
 | E-mail | `--lm-username` | `LM_USERNAME` | off |
 | Password | `--lm-password` | `LM_PASSWORD` | |
 | Machine serial number | `--lm-serial` | `LM_SERIAL` | the account's only machine |
-| Seconds between checks (1 to 60) | `--lm-poll-s` | `LM_POLL_S` | 3 |
+| Check interval (seconds, 1 to 60) | `--lm-poll-s` | `LM_POLL_S` | 3 |
 
 An integration set this way shows "From the start settings" and is turned
 off by removing the flags.

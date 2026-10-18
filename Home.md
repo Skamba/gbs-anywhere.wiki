@@ -5,6 +5,14 @@ grinder adjusts its grind setting as it would with a connected machine.
 
 > Not affiliated with Mahlkönig or Hemro.
 
+## See how it fits together
+
+![Your phone reports a shot to gbs-anywhere, which connects to your grinder. E64 WS polls the app; E65 and E80 GbS are polled by the app.](https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/how-it-connects.svg)
+
+The computer, phone and grinder share your home network. Entering the shot
+on your phone works without an integration. An integration is an optional
+way to supply the same numbers.
+
 ## Pick your grinder
 
 | grinder | how it connects | page |
@@ -63,6 +71,21 @@ This wiki follows `main`. Some of what it describes is not in a release yet:
 
 What changed in each version is in
 [CHANGELOG.md](https://github.com/Skamba/gbs-anywhere/blob/main/CHANGELOG.md).
+
+## Follow the app on your phone
+
+The [App guide](App-guide) has short, captioned GIFs for:
+
+- [Sending a shot](App-guide#send-a-shot) and [aborting one](App-guide#abort-a-shot).
+- [Reviewing history](App-guide#review-shot-history).
+- [Changing the shot window](App-guide#change-the-shot-window) and [appearance](App-guide#change-appearance).
+- [Opening the log](App-guide#open-the-log).
+
+Grinder and integration pages show their setup walkthroughs beside the
+steps. The recordings show the app from source on `main` at phone width
+(390 px), using simulated grinder traffic and example details. See
+[Which version](Home#which-version) before choosing an image. Each GIF has
+a still image link, and the written steps work without playing it.
 
 ## Questions and problems
 
