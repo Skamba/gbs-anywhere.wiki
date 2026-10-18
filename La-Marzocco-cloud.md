@@ -56,8 +56,10 @@ docker run -d --name gbs-anywhere --restart unless-stopped \
 | Machine serial number | `--lm-serial` | `LM_SERIAL` | the account's only machine |
 | Check interval (seconds, 1 to 60) | `--lm-poll-s` | `LM_POLL_S` | 3 |
 
-An integration set this way shows "From the start settings" and is turned
-off by removing the flags.
+An integration set this way shows "From the start settings", has no
+**Delete**, and is turned off by removing the flags. To change it in the
+app, use its ⋮ menu → **Edit** → **Move into the app**; see
+[Upgrading from 0.2.x](Upgrading-from-0.2.x#after-the-upgrade).
 
 ## Pull a shot
 
@@ -90,11 +92,12 @@ E65/E80 GbS: after the grind) is the shot.
 
 ## If it doesn't work
 
-The card shows the last error. Common ones:
+System status on Start turns yellow, and the integration's card under
+Status shows the last error. Fix the settings from the card's ⋮ menu →
+**Edit**. Common errors:
 
 - **"login refused (check the e-mail address and password)"**: the account
-  details are wrong. Delete the integration and add it again with the right
-  ones.
+  details are wrong. Enter the right ones with **Edit**.
 - **"more than one machine on this account, set the serial number"**: the
   error lists the serial numbers it found. Add the right one.
 - **"machine … not on this account"**: the serial number does not match.

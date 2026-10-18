@@ -54,6 +54,11 @@ docker run -d --name gbs-anywhere --restart unless-stopped \
 |---|---|---|---|
 | Scale address | `--hds-host` | `HDS_HOST` | off (`hds.local` when added in the app and left empty) |
 
+An integration set this way shows "From the start settings", has no
+**Delete**, and is turned off by removing the flag. To change it in the
+app, use its ⋮ menu → **Edit** → **Move into the app**; see
+[Upgrading from 0.2.x](Upgrading-from-0.2.x#after-the-upgrade).
+
 ## Pull a shot
 
 1. **Put the cup on the scale** before you press the knob (on an E65/E80

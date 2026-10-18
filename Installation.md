@@ -15,6 +15,10 @@ The published image supports **Linux amd64 and arm64**. Docker Desktop runs
 the Linux image on Windows and macOS. A NAS must support one of those two
 architectures; the image does not support 32-bit ARM.
 
+No computer that stays on? For an E65/E80 GbS, a separate experimental
+firmware does the same job on an
+[ESP32-S3 board](E65-and-E80-GbS#on-an-esp32-s3-instead-of-a-computer).
+
 ## Before you start
 
 ![Your phone sends shot time and weight to gbs-anywhere. The E64 WS polls the app on port 80; gbs-anywhere polls an E65/E80 GbS on port 30001.](https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/how-it-connects.svg)
@@ -23,6 +27,7 @@ architectures; the image does not support 32-bit ARM.
   home network. A guest WiFi network may prevent them reaching one another.
 - Give the host a DHCP reservation in your router, for example
   `192.168.1.20`. An E65/E80 grinder should keep its own address too.
+  When an address changes, the link breaks until you enter the new one.
 - **For an E64 WS, host port 80 must be free.** The grinder connects to that
   port. Allow access to it from your home network in the host's firewall.
 - For an E65/E80 GbS, the app can use another host port if needed; see
@@ -49,7 +54,13 @@ This wiki follows `main`. Choose an image before you start:
 **The examples below use `nightly`** so they match the walkthroughs. For a
 released version, replace `:nightly` with `:latest` or a release number.
 See the [changelog](https://github.com/Skamba/gbs-anywhere/blob/main/CHANGELOG.md)
-for changes between versions.
+for changes between versions. The app shows its version under **Status**
+and, while the [update check](App-guide#turn-the-update-check-on-or-off) is
+on, says when a newer release is out.
+
+Already running 0.2.1 or earlier? See
+[Upgrading from 0.2.x](Upgrading-from-0.2.x) for what changes and how to go
+back.
 
 ## Desktop PC
 
@@ -252,6 +263,10 @@ or use `docker compose down -v` when you want to retain your setup.
 
 ## If it doesn't work
 
+Once the app opens, look at **System status** on Start and at the
+[Log](App-guide#open-the-log) at the bottom of Status first: most problems
+are spelled out there.
+
 ### Port 80 is already in use
 
 Docker may report that the port is already allocated or cannot be bound.
@@ -289,9 +304,23 @@ Mount the **same named volume** at `/data` every time. The examples use a
 volume called `gbs-anywhere`. Without it, a new container has no saved
 settings or pairing. Keep the same volume when recreating a NAS project.
 
+### gbs-anywhere on a Mac cannot reach the grinder
+
+This applies when gbs-anywhere runs from source in a terminal, not in
+Docker, and the log shows "No route to host". macOS can deny local-network
+access to programs that keep running in the background after the terminal
+or SSH session ends. Run gbs-anywhere in Docker, or allow your terminal app
+under **System Settings → Privacy & Security → Local Network**.
+
 ### The app opens but the grinder is not connected
 
 Follow the troubleshooting on the [E64 WS](E64-WS#if-it-doesnt-work) or
-[E65/E80 GbS](E65-and-E80-GbS#if-shots-dont-arrive) page. If you need help,
-open an [issue](https://github.com/Skamba/gbs-anywhere/issues) with the host
-type, grinder model, app version and what the app shows.
+[E65/E80 GbS](E65-and-E80-GbS#if-shots-dont-arrive) page.
+
+### Still stuck
+
+Copy the log (**Status → Log → Copy the last 60 minutes**; see
+[Open the log](App-guide#open-the-log)) and open an
+[issue](https://github.com/Skamba/gbs-anywhere/issues). Say what you did,
+what you expected and what happened, with the host type, grinder model, app
+version and what the app shows.

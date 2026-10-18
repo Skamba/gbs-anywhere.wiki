@@ -15,8 +15,8 @@ Works with every gbs-anywhere release. Install it first: see
    the hostname by hand: the computer's IP address, e.g. `192.168.1.20`. An
    IP is more reliable than a `.local` name.
 5. Within a few seconds the status at the top right of the app turns
-   **Ready**, and **System status** on the Start tab lists **Grinder
-   connected**.
+   **Ready**, and **System status** on the Start tab says **Ready to
+   grind**; tap it to see **Grinder connected**.
 
 ![E64 WS menu path: Settings, Connectivity, Machine To Machine, Enable Xenia, Configuration, then enter the computer address.](https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/e64-menu.svg)
 
@@ -36,6 +36,14 @@ for the E65/E80 GbS only.
   the cup) and **GbS start DD** (the grind setting to start from).
 
 A blue chain icon on the recipe means GbS is active.
+
+If your grinder offers them, two more settings are worth a look:
+
+- **GbS Brew Time Tolerance**: how close to the target time a shot must be
+  for the grinder to count it as correct.
+- **Disc Distance lower limit**: the finest setting the grinder may choose.
+  A limit just below your usual setting keeps one odd shot from making the
+  next one choke. Change it when you change beans.
 
 ## Pull a shot
 
@@ -100,7 +108,28 @@ look for the blue chain icon and turn on **Enable GbS**.
 
 **The grinder did not change its setting.** Look at step 3 in the app or at
 the History tab: a shot under 10 s or over 80 s, an aborted shot and a
-timeout leave the setting as it was.
+timeout leave the setting as it was. Also check that the recipe uses GbS
+(**Enable GbS**). A shot close to the target may count as correct (**GbS
+Brew Time Tolerance**), so the grinder changes little or nothing.
+
+**"Timeout: no shot within …".** The numbers came after the shot window, so
+the grinder was told to skip the shot. Raise **Time to pull the shot** under
+Status → Settings. With an integration, the window also has to cover the
+few seconds it needs to report.
+
+**The grinder adjusts too much: one shot is too fast, the next one
+chokes.** GbS can change the setting noticeably after a single shot, and the
+change only shows fully once the coffee left inside the grinder is used up,
+often after two or three doses.
+
+- Set the **Disc Distance lower limit** just below your usual setting, so a
+  jump can never go far enough to choke the shot.
+- Try a **GbS Brew Time Tolerance** (for example **Medium**), so the grinder
+  counts shots close to the target as correct.
+- Avoid changing the grind setting by hand while GbS learns. If you do,
+  purge a little coffee afterwards, so the next shot is ground at the new
+  setting.
+- Judge a change after one or two shots, not on the first.
 
 **You want to see what the grinder sends.** Start gbs-anywhere with
 `--log <file>` to append every grinder request and reply to a file. Leave

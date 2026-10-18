@@ -2,6 +2,8 @@
 
 [Installation](Installation)
 
+[Upgrading from 0.2.x](Upgrading-from-0.2.x)
+
 [App guide · GIF walkthroughs](App-guide)
 
 **Grinders**
