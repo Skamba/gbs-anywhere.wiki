@@ -140,13 +140,16 @@ WiFi → Configuration** on the grinder:
   the grinder first, and the grinder card then shows **Ready**. The ID is
   also under **Diagnosis**, after the serial number. `GRINDER_PAIRING_ID`
   (`--grinder-pairing-id`) sets it from the command line, unchecked.
-- **Start Pairing and no gbs-anywhere entry:** the pairing was lost. If
-  Generic WiFi is off again (**Settings → Connectivity → Machine To
-  Machine**), switch it on. Then start pairing and accept once more.
+- **Start Pairing and no gbs-anywhere entry:** the pairing was lost.
+  Switch the grinder off and on, also when it has just restarted by
+  itself. If Generic WiFi is off again (**Settings → Connectivity →
+  Machine To Machine**), switch it on. Then start pairing and accept once
+  more.
 
-Lost every time? Copy the lines around the accept from the log (**Log ›**
-in System status opens it; Copy replaces IP addresses) and open an issue
-with them; see [Still stuck](Installation#still-stuck).
+Lost every time? Switch the grinder off and on right before you start
+pairing. If it is still lost, copy the lines around the accept from the
+log (**Log ›** in System status opens it; Copy replaces IP addresses) and
+open an issue with them; see [Still stuck](Installation#still-stuck).
 
 **The app asks for a pairing ID.** The grinder has gbs-anywhere paired, but
 gbs-anywhere does not know the ID: after the restart above, or when the
