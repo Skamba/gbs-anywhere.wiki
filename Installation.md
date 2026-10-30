@@ -9,7 +9,10 @@ connect your [E64 WS](E64-WS) or [E65/E80 GbS](E65-and-E80-GbS).
 | [Desktop PC](#desktop-pc) | Windows or macOS; keep it awake while brewing |
 | [Server](#server) | Always-on Linux server or mini PC with Docker Engine |
 | [NAS](#nas) | A model with a Docker-compatible container package |
-| [Raspberry Pi](#raspberry-pi) | A Pi with a 64-bit OS and Docker Engine |
+| [Raspberry Pi](#raspberry-pi) | A ready-made SD card image, or a Pi with a 64-bit OS |
+
+Without Docker, a Debian package runs gbs-anywhere as a service on a
+Raspberry Pi or Linux PC; see [Without Docker](#without-docker).
 
 The published image supports **Linux amd64 and arm64**. Docker Desktop runs
 the Linux image on Windows and macOS. A NAS must support one of those two
@@ -43,16 +46,17 @@ not need to forward a port on your router.
 
 ## Which version
 
-This wiki follows `main`. Choose an image before you start:
+This wiki follows the latest release, **0.4.0**. Choose an image before
+you start:
 
 | Image tag | What it contains |
 |---|---|
-| `latest` | The newest release, currently **0.2.1**. E64 WS support; the redesigned app and E65/E80 support are not in this release. |
-| `nightly` | Built from `main` each night when it changes. Includes the E65/E80 GbS and the Start, Status and History app shown in this wiki. |
-| A release number, such as `0.2.1` | Keeps a specific release until you choose another version. |
+| `latest` (or no tag) | The newest release, currently **0.4.0**: the E64 WS and the E65/E80 GbS, and the app shown in this wiki. |
+| A release number, such as `0.4.0` or `0.4` | Keeps a specific release (or its newest patch) until you choose another version. |
+| `nightly` | Built from `main` each night when it changes. May differ from this wiki. |
 
-**The examples below use `nightly`** so they match the walkthroughs. For a
-released version, replace `:nightly` with `:latest` or a release number.
+**The examples below use the image without a tag**, which is `latest`. To
+pin a version, add it, as in `ghcr.io/skamba/gbs-anywhere:0.4`.
 See the [changelog](https://github.com/Skamba/gbs-anywhere/blob/main/CHANGELOG.md)
 for changes between versions. The app shows its version under **Status**
 and, while the [update check](App-guide#turn-the-update-check-on-or-off) is
@@ -60,7 +64,10 @@ on, says when a newer release is out.
 
 Already running 0.2.1 or earlier? See
 [Upgrading from 0.2.x](Upgrading-from-0.2.x) for what changes and how to go
-back.
+back. From 0.3.x, update as below: your setup and pairing are kept. Only
+scripts that read the E65/E80 pairing state from the API, and the
+`--finishing-hold-s` and `--shot-window-s` flags, changed; see the
+changelog under 0.4.0.
 
 ## Desktop PC
 
@@ -75,7 +82,7 @@ Example: a Windows PC or Mac that is switched on while you make coffee.
 2. Open PowerShell on Windows, or Terminal on macOS. Run this as **one line**:
 
    ```sh
-   docker run -d --name gbs-anywhere --restart unless-stopped -p 80:80 -v gbs-anywhere:/data ghcr.io/skamba/gbs-anywhere:nightly
+   docker run -d --name gbs-anywhere --restart unless-stopped -p 80:80 -v gbs-anywhere:/data ghcr.io/skamba/gbs-anywhere
    ```
 
 3. On that computer, open `http://localhost/`. Then try
@@ -123,7 +130,7 @@ Use this file for a server, NAS project or Pi:
 ```yaml
 services:
   gbs-anywhere:
-    image: ghcr.io/skamba/gbs-anywhere:nightly
+    image: ghcr.io/skamba/gbs-anywhere
     container_name: gbs-anywhere
     restart: unless-stopped
     ports:
@@ -184,8 +191,18 @@ for the application wizard; names may differ on other versions.
 
 ## Raspberry Pi
 
-Example: a Pi 4 or Pi 5 running **Raspberry Pi OS Lite (64-bit)**, left on
-near your coffee setup. Use a suitable power supply and storage for the Pi.
+Example: a Pi left on near your coffee setup. Use a suitable power supply
+and storage for the Pi.
+
+**The easiest way** is [gbs-anywhere-pi](https://github.com/Skamba/gbs-anywhere-pi):
+an SD card image with gbs-anywhere already installed. Write it to a card
+with Raspberry Pi Imager, start the Pi, and open the app on your phone,
+with no screen, keyboard or command line needed. Its README lists the Pi
+models it supports and takes you through the steps.
+
+To set up the Pi yourself, use **Raspberry Pi OS Lite (64-bit)** on a Pi 4
+or Pi 5, with Docker as below or the
+[Debian package](#without-docker) instead:
 
 1. Use [Raspberry Pi Imager](https://www.raspberrypi.com/software/) to
    install the **64-bit** OS. Configure your network and, if you want to
@@ -218,16 +235,49 @@ already built for arm64. See Docker's
 [Pi platform guidance](https://docs.docker.com/engine/install/raspberry-pi-os/)
 for the distinction between 32-bit and 64-bit installations.
 
+## Without Docker
+
+On a Raspberry Pi with 64-bit Raspberry Pi OS (Pi 3, 4, 5, Zero 2 W),
+Debian 12 or newer, or Ubuntu 24.04 or newer, you can install the Debian
+package instead of Docker:
+
+1. Download it from the
+   [latest release](https://github.com/Skamba/gbs-anywhere/releases/latest):
+   `arm64` for a Raspberry Pi, `amd64` for a PC.
+2. In the folder you downloaded it to, run (with the version and
+   architecture of the file):
+
+   ```sh
+   sudo apt install ./gbs-anywhere_0.4.0-1_arm64.deb
+   ```
+
+3. Open `http://192.168.1.20/` on your phone, using the computer's address,
+   then [connect your grinder](#connect-your-grinder).
+
+This runs gbs-anywhere as the `gbs-anywhere` service on port 80 and starts
+it at boot. What you set up in the app, the shot history and the E65/E80
+pairing are kept in `/var/lib/gbs-anywhere`. Start settings such as
+`GRINDER_HOST`, and extra flags in `GBS_ANYWHERE_ARGS` (say
+`GBS_ANYWHERE_ARGS=-p 8080`), go in `/etc/default/gbs-anywhere`; run
+`sudo systemctl restart gbs-anywhere` after changing it.
+`journalctl -u gbs-anywhere` shows the log.
+
+To update, install the newer package the same way.
+`sudo apt remove gbs-anywhere` keeps your data, and
+`sudo apt purge gbs-anywhere` deletes it as well.
+
 ## Connect your grinder
 
 If the page opens and says **No grinder connected**, installation is done;
-the grinder still needs setup:
+the grinder still needs setup. Tap **Set up grinder ›** under System status
+on the Start tab: it asks which grinder you have and takes you through its
+steps.
 
 - **[E64 WS](E64-WS):** enter the host's address in the grinder's Xenia
-  configuration. Leave **Grinder IP address** in the app empty.
-- **[E65/E80 GbS](E65-and-E80-GbS):** enter the grinder's own address under
-  **Status → Settings → Grinder IP address**, then accept pairing on the
-  grinder. The host needs to reach the grinder on HTTPS port 30001.
+  configuration. The setup shows the address to enter.
+- **[E65/E80 GbS](E65-and-E80-GbS):** enter the grinder's own address in the
+  setup, then pair on the grinder. The host needs to reach the grinder on
+  HTTPS port 30001.
 
 Next, use the [App guide](App-guide) to enter a shot by hand. Integrations
 are optional: [La Marzocco cloud](La-Marzocco-cloud) and
@@ -248,7 +298,7 @@ commands, then run the **same desktop command** again with the image tag
 you want:
 
 ```sh
-docker pull ghcr.io/skamba/gbs-anywhere:nightly
+docker pull ghcr.io/skamba/gbs-anywhere
 docker stop gbs-anywhere
 docker rm gbs-anywhere
 ```
@@ -276,7 +326,8 @@ Another web service or container on the host may be using it.
   uses port 80; changing only the Docker host port to 8089 does not work.
 - **E65/E80 GbS:** you can publish the app on 8089 instead. In Compose,
   replace `"80:80"` with `"8089:80"`; in the desktop command, replace
-  `-p 80:80` with `-p 8089:80`. Open `http://192.168.1.20:8089/` on your
+  `-p 80:80` with `-p 8089:80`; for the Debian package, set
+  `GBS_ANYWHERE_ARGS=-p 8089` in `/etc/default/gbs-anywhere`. Open `http://192.168.1.20:8089/` on your
   phone, using your host's address. The grinder connection still uses
   port 30001.
 
@@ -292,7 +343,9 @@ from your home network. Keep Docker Desktop and the host awake.
 With Compose, run `sudo docker compose ps -a` and
 `sudo docker compose logs --tail 50`. For the desktop command, use
 `docker ps -a` and `docker logs --tail 50 gbs-anywhere`.
-On a NAS, open the container's logs in its container package.
+On a NAS, open the container's logs in its container package. For the
+Debian package, use `systemctl status gbs-anywhere` and
+`journalctl -u gbs-anywhere -n 50`.
 
 If Docker reports **no matching manifest**, check the host uses amd64 or
 arm64 Linux containers. On a Pi, use a 64-bit OS; on Windows, switch Docker

@@ -10,7 +10,9 @@ adjusts for the next shot. It works with the E64 WS and the E65/E80 GbS
 ## Get started
 
 1. [Install gbs-anywhere](Installation) — desktop PC, server, NAS or Raspberry Pi.
-2. Connect your grinder: [E64 WS](E64-WS) or [E65/E80 GbS](E65-and-E80-GbS).
+2. Connect your grinder: tap **Set up grinder ›** in the app, which takes you
+   through it. The [E64 WS](E64-WS) and [E65/E80 GbS](E65-and-E80-GbS) pages
+   have the details and troubleshooting.
 3. [Use the app](App-guide) — report shots, change settings and review history.
 
 ## Optional integrations

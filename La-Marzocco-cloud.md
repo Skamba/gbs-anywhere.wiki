@@ -16,8 +16,8 @@ The full reference is the integration's
 ## Set it up
 
 1. Set up your grinder first and check that a shot typed by hand reaches it.
-2. In the app, open **Status → Machine integrations**, tap the green **+**
-   and pick **La Marzocco cloud**.
+2. In the app, open **Status → Machine integrations**, tap **+** and pick
+   **La Marzocco cloud**.
 3. Enter your La Marzocco Home e-mail address and password.
 4. If the account has more than one machine, add the machine's serial
    number (e.g. `MI000000`), as shown in the La Marzocco Home app.
@@ -37,7 +37,8 @@ if needed, then tap **Add** and wait for **Ready**.
 Settings added in the app are saved in `/data`, password included. Passwords
 are never sent back out by the API. Use the card's ⋮ menu → **Edit** to
 change the settings; leave Password empty to keep the saved password.
-**Delete** removes the integration and its saved settings.
+**Delete** removes the integration and its saved settings, once you type
+DELETE to confirm.
 
 Or start gbs-anywhere with it, in Docker:
 
@@ -73,11 +74,21 @@ app, use its ⋮ menu → **Edit** → **Move into the app**; see
 ## How it works
 
 While the grinder waits for a shot, gbs-anywhere asks the cloud for new
-coffees every 3 s. The first coffee logged after the knob press (on an
-E65/E80 GbS: after the grind) is the shot.
+coffees every 3 s. At the knob press (on an E65/E80 GbS: after the grind)
+it first notes what the log already holds. The first coffee logged after
+that is the shot.
 
 - **Only while the grinder waits.** Coffees made at other times are never
   reported.
+- **Each knob press is its own shot.** A coffee already in the log at a
+  knob press never counts for it, so a quick second shot doesn't get the
+  first one's numbers. A coffee the machine uploads only after the next
+  knob press (because the shot was typed in the app or timed out first)
+  can still count for that next one.
+- **Rather missed than wrong.** If the cloud can't be reached at the knob
+  press, the first check that works counts as the start. A shot already
+  logged by then is not reported, so type it in the app. Coffees are told
+  apart by the cloud's own times, so the computer's clock doesn't matter.
 - **A few seconds late.** The machine uploads the coffee when the shot ends,
   so the grinder reacts some seconds after the pump stops.
 - **Flushes don't count.** The cloud logs flushes separately, and coffees it
@@ -88,13 +99,23 @@ E65/E80 GbS: after the grind) is the shot.
 - **Same account as the app.** gbs-anywhere registers itself as one more
   installation of the La Marzocco Home app. The app keeps working alongside
   it.
-- **It retries by itself.** A failed login or check is retried with backoff.
+- **It retries by itself.** After a connection problem it tries again
+  within 5 s to 5 min. A knob press made while it logs in or retries still
+  counts. A refused login, or a machine it can't pick, is tried again
+  within minutes at first; once it has been refused for 2 minutes in a
+  row, only after an hour, or at once when you change its settings in the
+  app. The card says when. An error that keeps coming back is logged once,
+  then once an hour.
+- **New terms come first.** When La Marzocco updates its terms and privacy
+  policy, the cloud refuses every request until you confirm them in the
+  La Marzocco app, which asks when it opens. The card says so, and
+  gbs-anywhere connects again within 5 minutes of confirming.
 
 ## If it doesn't work
 
-System status on Start turns yellow, and the integration's card under
-Status shows the last error. Fix the settings from the card's ⋮ menu →
-**Edit**. Common errors:
+System status on Start turns orange and says **Integration not working**,
+and the integration's card under Status shows **Error** with the last
+error. Fix the settings from the card's ⋮ menu → **Edit**. Common errors:
 
 - **"login refused (check the e-mail address and password)"**: the account
   details are wrong. Enter the right ones with **Edit**.
@@ -104,6 +125,13 @@ Status shows the last error. Fix the settings from the card's ⋮ menu →
   The error lists the ones it found.
 - **"no coffee machine on this account"**: the machine is not registered to
   this La Marzocco Home account.
+- **"… La Marzocco asks to accept its updated terms and privacy policy"**:
+  open the La Marzocco app and confirm them. gbs-anywhere connects again
+  within 5 minutes.
+
+When one of the first four errors ends in **"trying again in an hour"**,
+it has been refused for 2 minutes in a row. Saving the right settings with
+**Edit** tries again at once.
 
 **No shot reported.** If the integration has not reported the shot a minute
 after it should have ended, the app says so and shows the fields to type it

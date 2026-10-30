@@ -2,8 +2,9 @@ The Start, Status and History tabs put everyday controls on your phone.
 Open `http://<computer's IP>/` on the same network as gbs-anywhere, for
 example `http://192.168.1.20/`, and add it to your home screen.
 
-These recordings follow `main` (the redesigned app in `nightly` until the
-next release; see [Which version](Installation#which-version)). They show
+This guide follows the latest release, 0.4.0. The recordings were made
+with an earlier version, so a few screens look slightly different now; the
+written steps match 0.4.0. They show
 the real app at a phone viewport of **390 × 844 px**, captured at **2×**
 resolution. The animations use lossless WebP, displayed at 390 px wide;
 the PNG stills are also captured at 2×. Captions sit below the app, and a
@@ -11,8 +12,10 @@ green indicator shows each tap. Grinder traffic and shot readings are
 simulated. No real account or device details are used. Each animation loops
 and has a still image link; the written steps contain the same instructions.
 
-Set up your [E64 WS](E64-WS) or [E65/E80 GbS](E65-and-E80-GbS) first.
-Typing a shot by hand needs no integration.
+Set up your grinder first: tap **Set up grinder ›** on the Start tab (see
+[Set up the grinder](#set-up-the-grinder)), or follow the
+[E64 WS](E64-WS) or [E65/E80 GbS](E65-and-E80-GbS) page. Typing a shot by
+hand needs no integration.
 
 ## Send a shot
 
@@ -21,8 +24,8 @@ Typing a shot by hand needs no integration.
    waiting after the grind, with no knob press.
 2. Time from pump start, weigh the coffee in the cup, and enter your
    measured **Shot time** and **Weight** on Start.
-3. Tap **Send**. Wait for step 3 to finish, then open it to review the
-   result. The grinder adjusts for the next shot.
+3. Tap **Send**. Step 3 opens and stays open with the shot, the grinder's
+   rating and what to expect next. The grinder adjusts for the next shot.
 
 <img src="https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/enter-shot.webp" width="390" alt="Enter a measured shot time and cup weight, tap Send, wait, and open step 3 to review the result.">
 
@@ -34,7 +37,9 @@ shot time you actually measured. Leaving Weight empty uses the recipe
 weight; a weight you typed stays for the next shot. The grinder ignores
 shots of 10 s or less and over 80 s.
 
-The step that is running, or the one that failed, opens by itself. Step 2
+The step that is running, or the one that failed, opens by itself. A
+closed step shows what it came to under its title: the recipe target, the
+shot, or the rating with its trend. Step 2
 also shows how much of the shot window is left. With an integration the
 shot is reported by itself. If it has not arrived a minute after the shot
 should have ended (sooner with a short shot window), or the integration is
@@ -73,14 +78,15 @@ tap it for the details.
   connected**, it opens by itself and says why in plain words. Step 1 then
   shows **Blocked**.
 - When shots still work but something needs a look, such as an integration
-  that is not working, it turns yellow and says so.
+  that is not working, it turns orange and says so.
 - The last error, if there is one, sits in a box with **Log ›**, which
   opens the [log](#open-the-log).
 
 ## Review shot history
 
 1. Open **History** to see recent shots, newest first, with time, weight
-   and outcome. Recipe targets appear when available.
+   and outcome. Recipe targets appear when available, and the integration
+   that reported a shot is named next to the target.
 2. Tap an outcome chip to hide that kind of shot; tap it again to show it.
    Filtering does not delete shots.
 
@@ -104,12 +110,16 @@ one in `/data`), history is kept across restarts.
 
 Status has one card for each part of gbs-anywhere:
 
-- **Grinder**: its address, its pairing ID on an E65/E80 GbS, the last
-  contact and what it is doing.
+- **Grinder**: its state, address, Pairing ID on an E65/E80 GbS, the last
+  contact and what it is doing. **Set up** opens the
+  [setup](#set-up-the-grinder) while the grinder isn't set up. Its ⋮ menu
+  has **Change IP address** (**Enter IP address** while none is set) and,
+  while an E65/E80 is paired, **Clear pairing**.
 - **Machine integrations**: each one with its state and last shot. The ⋮
   menu has **Edit**, and **Delete** for those added in the app.
-- **Settings**: Time to pull the shot, Grinder IP address and Update check
-  are saved on the computer running gbs-anywhere and kept after a restart.
+- **Settings**: Time to pull the shot and Update check, like the grinder's
+  IP address, are saved on the computer running gbs-anywhere and kept after
+  a restart.
   From then on they win over the matching start setting (flag or
   environment variable). Appearance and Language are kept on each phone or
   computer.
@@ -121,16 +131,18 @@ Status has one card for each part of gbs-anywhere:
 ## Change the shot window
 
 1. Open **Status → Settings → Time to pull the shot**.
-2. Use **− / +** to change it by 15 seconds, or tap the value and type a
-   time such as **4:00**, **2.5** (minutes) or **150** (seconds). Press
-   Enter or leave the field to save.
+2. Use **− / +** to change it by 15 seconds (a minute above 10:00), or tap
+   the value and type a time such as **4:00**, **2.5** (minutes), **150**
+   (seconds) or **150 s**. A whole number is minutes up to 60 and seconds
+   above; **0** is no limit. Press Enter or leave the field to save.
 3. The new window takes effect immediately, including for an open shot.
 
 <img src="https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/shot-window.webp" width="390" alt="Open Status, increase the shot window by 15 seconds, type 4:00, and press Enter to save.">
 
 [View a still image](https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/shot-window.png).
 
-The default is 3 minutes; the app offers 0:30 to 10:00. It is the time
+The default is 3 minutes; the app offers 0:30 to 60:00, or **No limit**.
+It is the time
 allowed after the knob press (E64 WS) or grind (E65/E80) for the shot to
 be reported. A timeout tells the grinder to skip it. With a settings file,
 changes survive a restart and take precedence over the startup flag.
@@ -167,18 +179,29 @@ address; it carries nothing but the gbs-anywhere version. The startup
 flag is `--update-check off` (`-e UPDATE_CHECK=off` in Docker); a choice
 made in the app wins.
 
-## Set the grinder address
+## Set up the grinder
 
-For an **E65/E80 GbS**, open **Status → Settings → Grinder IP address →
-Change**, enter its address and tap **Save**. Then accept pairing on the
-grinder. Follow the [address walkthrough and pairing checklist](E65-and-E80-GbS#give-gbs-anywhere-the-grinders-address).
+Tap **Set up grinder ›** under System status on the Start tab (or **Set
+up** on the grinder card under Status). While no grinder is known yet, the
+setup first asks which one you have. It then takes you through the steps
+in the grinder's own menu names, and a reload keeps your answers.
 
-For an **E64 WS**, leave this field empty. Enter the computer's address
-in the grinder's Xenia configuration instead.
+- **E64 WS:** enable Xenia, enter the address the app shows on the grinder,
+  and wait until the grinder polls. See [E64 WS](E64-WS#connect-the-grinder).
+- **E65/E80 GbS:** enter the grinder's address, start pairing on the
+  grinder, compare the Pairing Code and accept, wait while the grinder
+  restarts, and confirm the Pairing ID. See
+  [Pair the grinder](E65-and-E80-GbS#pair-the-grinder).
+
+To change an E65/E80's address later, tap **Change IP address** in the
+grinder card's ⋮ menu under **Status**, enter it and tap **Save**; the
+pairing is kept. The form says where the current address comes from, and **Use start
+setting** goes back to `GRINDER_HOST` when that is set. For an **E64 WS**,
+leave the address empty: the grinder needs gbs-anywhere's address instead.
 
 ## Add an optional integration
 
-Under **Status → Machine integrations**, tap the green **+** and choose:
+Under **Status → Machine integrations**, tap **+** and choose:
 
 - [La Marzocco cloud](La-Marzocco-cloud#open-and-fill-in-the-setup-form) for a connected machine's coffee log.
 - [Half Decent Scale](Half-Decent-Scale#add-the-scale-on-your-phone) for time from first drops and weight over WiFi.

@@ -1,6 +1,6 @@
-The version after 0.2.1 brings the Start, Status and History app and the
-E65/E80 GbS support. Until it is released, that is the `nightly` image; see
-[Which version](Installation#which-version).
+Since 0.3.0, gbs-anywhere has the Start, Status and History app and
+supports the E65/E80 GbS. This page takes a 0.2.x installation to the
+latest release, 0.4.0; see [Which version](Installation#which-version).
 
 Everything you set up is kept, as long as you keep the same data volume:
 integrations added in the app and the recipes on the grinder. Back up the
@@ -13,21 +13,21 @@ volume first, as described under
    variables. `docker inspect gbs-anywhere` shows them.
 2. Get the new image and start the container again with the same command
    and the same volume. If your command names a version, such as `:0.2`,
-   use the new one instead. Until the next release, that is `:nightly`; an
-   image name without a tag still gives 0.2.1.
+   use the new one instead, such as `:0.4`, or leave the tag out for the
+   latest release.
 
    ```sh
-   docker pull ghcr.io/skamba/gbs-anywhere:nightly
+   docker pull ghcr.io/skamba/gbs-anywhere
    docker stop gbs-anywhere
    docker rm gbs-anywhere
-   docker run -d --name gbs-anywhere --restart unless-stopped -p 80:80 -v gbs-anywhere:/data ghcr.io/skamba/gbs-anywhere:nightly
+   docker run -d --name gbs-anywhere --restart unless-stopped -p 80:80 -v gbs-anywhere:/data ghcr.io/skamba/gbs-anywhere
    ```
 
    Add your `-e …` options before the image name and your flags after it,
    as before.
 
 3. Reload the app on your phone. The Start, Status and History tabs
-   replace the single page; the green **+** for integrations is now under
+   replace the single page; the **+** for integrations is now under
    **Status → Machine integrations**. See the [App guide](App-guide).
 
 With Compose, change the tag in the `image:` line of `compose.yaml` the
@@ -58,9 +58,14 @@ Nothing here is required; your setup keeps working as before.
   delete the integration in the app later, they start it again at the next
   start, if they are still set.
 - **The shot window** now shows in the app as **Time to pull the shot**,
-  under Status → Settings. A value set with `--brew-timeout-s` stays until
-  you pick another one in the app.
+  under Status → Settings. A value set with `--brew-timeout-s` (now
+  `--shot-window-s`; the old name still works) stays until you pick another
+  one in the app. Since 0.4.0 it takes 0 or 30 to 3600 seconds.
 - **The history** starts with the first shot after the upgrade.
+- **Scripts and automations** that use the API need changes: see the
+  [changelog](https://github.com/Skamba/gbs-anywhere/blob/main/CHANGELOG.md)
+  under 0.3.0 and 0.4.0, **Changed (breaking)**. The app, the grinder and
+  shots typed in on the phone are not affected.
 - **The update check** asks GitHub once a day for the latest release; see
   [Turn the update check on or off](App-guide#turn-the-update-check-on-or-off).
   Turn it off under **Status → Settings**, or with `-e UPDATE_CHECK=off`.

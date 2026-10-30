@@ -7,13 +7,20 @@ Works with every gbs-anywhere release. Install it first: see
 
 ## Connect the grinder
 
+The app takes you through these steps too: tap **Set up grinder ›** under
+System status on the Start tab and choose **E64 WS**. It shows the address
+to enter on the grinder, also when you opened the app by name, and says
+when the grinder is connected.
+
 1. Put the grinder on the same network as the computer running
    gbs-anywhere. The E64 WS only supports 2.4 GHz WiFi.
-2. On the grinder, open **Settings** (lower-left button on the home screen).
+2. On the grinder, open the main menu (the lower-left button on the home
+   screen).
 3. Go to **Connectivity → Machine To Machine → Enable Xenia**.
-4. Open **Configuration**. The scan does not find gbs-anywhere, so enter
-   the hostname by hand: the computer's IP address, e.g. `192.168.1.20`. An
-   IP is more reliable than a `.local` name.
+4. Open **Configuration → Edit Host**. The scan does not find
+   gbs-anywhere, so enter the hostname by hand: the computer's IP address,
+   e.g. `192.168.1.20`. An IP is more reliable than a `.local` name. The
+   grinder always connects to port 80.
 5. Within a few seconds the status at the top right of the app turns
    **Ready**, and **System status** on the Start tab says **Ready to
    grind**; tap it to see **Grinder connected**.
@@ -23,12 +30,19 @@ Works with every gbs-anywhere release. Install it first: see
 *Menu guide; these are the grinder's menu names, not a recording of its
 display.*
 
-Leave **Grinder IP address** under Status → Settings empty. That setting is
-for the E65/E80 GbS only.
+When you opened the app by name (such as `gbs-anywhere.local`), the grinder
+card under **Status** also shows **gbs-anywhere's address**, the one to
+enter on the grinder. In Docker, gbs-anywhere may see only the
+container's own address (172.17.x.x to 172.31.x.x), which the grinder can't
+reach; the app then says so. Enter the address of the computer Docker runs
+on instead; your router's list of devices shows it.
+
+Leave the grinder IP address in the app empty. That setting is for the
+E65/E80 GbS only.
 
 ## Make a recipe use Grind-by-Sync
 
-- **New recipe:** **Settings → Setup Assistance → Assisted Dial-in**, follow
+- **New recipe:** main menu → **Setup Assistance → Assisted Dial-in**, follow
   the steps, save the recipe in a slot, answer **yes** to "Fine-tune with
   GbS?" and choose **GbS**.
 - **Existing recipe:** open the recipe's menu and turn on **Enable GbS**,
@@ -82,7 +96,7 @@ Things to know:
   grind setting.
 - **The shot window** is how long gbs-anywhere waits for the numbers after
   the knob press: 3 minutes unless changed under **Status → Settings → Time
-  to pull the shot** (or with `--brew-timeout-s`). After that the shot ends
+  to pull the shot** (or with `--shot-window-s`). After that the shot ends
   as a timeout and the grinder keeps its setting.
 - The **History** tab keeps the last 200 shots, with time, weight, target and
   how each one ended.
@@ -93,7 +107,7 @@ Things to know:
 gbs-anywhere yet, or stopped. Check that:
 
 - the grinder is on and connected to your WiFi (2.4 GHz);
-- **Enable Xenia** is on and **Configuration** holds the computer's current
+- **Enable Xenia** is on and **Configuration → Edit Host** holds the computer's current
   IP address. If the computer got a new address, enter it again, and give
   it a DHCP reservation so it keeps it;
 - nothing else on the computer uses port 80, and the firewall allows it.

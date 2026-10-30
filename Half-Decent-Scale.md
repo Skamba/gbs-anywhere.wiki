@@ -22,16 +22,17 @@ The full reference is the integration's
    grinder).
 3. **Give it a fixed address.** Find the scale's IP address in your router
    and give it a DHCP reservation.
-4. **Add it in the app.** Open **Status → Machine integrations**, tap the
-   green **+**, pick **Half Decent Scale** and enter that address, e.g.
-   `192.168.1.40`. Outside Docker the scale's own name `hds.local` usually
-   works too; inside Docker, use the IP.
-5. The card turns **Ready** once gbs-anywhere has found the scale. It shows
-   the scale's address and firmware.
+4. **Add it in the app.** Open **Status → Machine integrations**, tap
+   **+**, pick **Half Decent Scale** and enter that address under **Scale
+   IP address**, e.g. `192.168.1.40`. Outside Docker the scale's own name
+   `hds.local` usually works too; inside Docker, use the IP.
+5. The card turns **Ready**. Once gbs-anywhere has found the scale, it
+   shows the scale's address and firmware; if it could not reach it, it
+   says "not reached at startup; tried again at each knob press".
 
 ### Add the scale on your phone
 
-<img src="https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/half-decent-setup.webp" width="390" alt="Open Status, tap the green plus, choose Half Decent Scale, and enter the scale address.">
+<img src="https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/half-decent-setup.webp" width="390" alt="Open Status, tap the plus, choose Half Decent Scale, and enter the scale address.">
 
 [View a still image](https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/half-decent-setup.png).
 
@@ -52,7 +53,7 @@ docker run -d --name gbs-anywhere --restart unless-stopped \
 
 | setting | flag | env | default |
 |---|---|---|---|
-| Scale address | `--hds-host` | `HDS_HOST` | off (`hds.local` when added in the app and left empty) |
+| Scale IP address | `--hds-host` | `HDS_HOST` | off (`hds.local` when added in the app and left empty) |
 
 An integration set this way shows "From the start settings", has no
 **Delete**, and is turned off by removing the flag. To change it in the
@@ -63,17 +64,18 @@ app, use its ⋮ menu → **Edit** → **Move into the app**; see
 
 1. **Put the cup on the scale** before you press the knob (on an E65/E80
    GbS: before the grind ends).
-2. Grind with a GbS recipe and press the knob. gbs-anywhere tares the scale,
-   so its display counts the coffee from zero.
+2. Grind with a GbS recipe and press the knob (on an E65/E80 GbS, the
+   grind is enough). gbs-anywhere tares the scale, so its display counts
+   the coffee from zero.
 3. Start the shot before the first drops reach the cup.
 4. When the flow stops, the time and weight go to the grinder a few seconds
    later. The app shows **Reported by Half Decent Scale**.
 
 ## How it works
 
-After the knob press, gbs-anywhere tares the scale, waits for a steady
-weight, then for the first drops. The shot ends when the weight stops
-rising.
+After the knob press (on an E65/E80 GbS: when the grind ends),
+gbs-anywhere tares the scale, waits for a steady weight, then for the
+first drops. The shot ends when the weight stops rising.
 
 - **Times start at the first drops, not at pump start.** They come out
   shorter than a timer started with the pump, by the time before coffee
@@ -84,7 +86,9 @@ rising.
   timed as part of the shot.
 - **Lifting the cup ends the shot** at the last moment coffee was flowing.
 - **Avoid taring during the shot.**
-- **Only after a knob press.** Weighing at other times is never reported.
+- **Only after a knob press** (on an E65/E80 GbS: after a Grind-by-Sync
+  grind). Weighing at other times is never reported, and each knob press
+  is its own shot.
 - **The scale still switches itself off.** A connected app keeps the scale
   awake, so gbs-anywhere only connects from the knob press until the shot
   is reported. Between shots the card says **Ready**, not connected.
@@ -92,9 +96,10 @@ rising.
 
 ## If it doesn't work
 
-**"the scale at … did not answer".** The scale is off, not on your WiFi, or
-at another address. Check its address in your router. Inside Docker, use the
-IP rather than `hds.local`.
+**"could not reach the scale at …" or "not reached at startup".** The
+scale is off, not on your WiFi (check **Setup → Connections → WiFi**), or
+at another address. Check its address in your router. Inside Docker, use
+the IP rather than `hds.local`.
 
 **The scale was off at the knob press.** Turn it on: gbs-anywhere looks for
 it every few seconds while the grinder waits, and watches the shot without
@@ -107,7 +112,7 @@ type the shot by hand if you prefer pump-start times.
 **No shot reported.** If the scale has not reported the shot a minute after
 it should have ended, the app says so and shows the fields to type it in.
 Coffee in the cup before the knob press is not counted, so press the knob
-before the first drops.
+(on an E65/E80 GbS: finish the grind) before the first drops.
 
 **"lost the connection to the scale" or "the scale stopped sending
 readings".** The WiFi dropped or the scale switched off during the shot.

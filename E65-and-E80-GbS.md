@@ -1,13 +1,12 @@
 The E65W, E65T, E80W and E80T GbS grinders are set up the same way. They
-don't poll a machine: with their **Generic WiFi** option, a machine pairs
-with the grinder and answers its request after every Grind-by-Sync grind.
-gbs-anywhere does that once it knows the grinder's address. It talks to the
-grinder on port 30001 over HTTPS.
+don't poll a machine: over the grinder's **Local WiFi** (under **Machine To
+Machine → GBS COFFEE MACHINES**), a machine pairs with the grinder and
+answers its request after every Grind-by-Sync grind. gbs-anywhere does that
+once it knows the grinder's address. It talks to the grinder on port 30001
+over HTTPS.
 
-Tested with the E65W GbS; the other models offer the same option.
-
-> **Needs the `nightly` image** (`ghcr.io/skamba/gbs-anywhere:nightly`)
-> until the next release. Release 0.2.1 and earlier support the E64 WS only.
+Tested with the E65W GbS; the other models offer the same option. Needs
+gbs-anywhere 0.3.0 or newer; 0.2.1 and earlier support the E64 WS only.
 
 Install it first: see [Installation](Installation).
 
@@ -16,63 +15,88 @@ Install it first: see [Installation](Installation).
 gbs-anywhere connects to the grinder, not the other way round: it needs the
 grinder's address, and the grinder needs nothing from the computer.
 
-The address is in the grinder's own WiFi settings, e.g. `192.168.1.30`. Give
-the grinder a DHCP reservation in your router so it keeps that address. If
-you also set the address on the grinder, use the same one in both places.
-Then either:
+The address is in the grinder's own WiFi settings under **Connectivity**,
+or in your router's list of devices, e.g. `192.168.1.30`. Give the grinder
+a DHCP reservation in your router so it keeps that address. If you also set
+the address on the grinder, use the same one in both places.
 
-- in the app, open **Status → Settings → Grinder IP address** and enter it,
-  or
-- start gbs-anywhere with it: `-e GRINDER_HOST=192.168.1.30` before the image
-  name in Docker, or `--grinder 192.168.1.30` from source.
+The [setup](#pair-the-grinder) asks for the address in its first step.
+You can also set it:
 
-<img src="https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/grinder-address.webp" width="390" alt="Open Status, change Grinder IP address, and enter the E65 or E80 grinder address.">
-
-[View a still image](https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/grinder-address.png).
-
-The example `192.168.1.30` must be replaced with your grinder's address.
-The recording stops before **Save**. On your own setup, tap **Save**, then
-follow the pairing steps below. E64 WS owners leave this field empty.
+- on the grinder card under **Status**: its ⋮ menu → **Enter IP address**
+  (**Change IP address** once one is set), or
+- when starting gbs-anywhere: `-e GRINDER_HOST=192.168.1.30` before the
+  image name in Docker, `GRINDER_HOST=192.168.1.30` in
+  `/etc/default/gbs-anywhere` for the Debian package, or
+  `--grinder 192.168.1.30` from source.
 
 An address set in the app is saved and wins over `GRINDER_HOST` from then
-on. A new address takes effect at once and keeps the pairing. Removing it
-stops gbs-anywhere from talking to the grinder.
+on; its form says where the current one comes from. A new address takes
+effect at once and keeps the pairing. Saving the field empty stops
+gbs-anywhere from talking to the grinder.
 
 ## Pair the grinder
 
-1. Put the grinder on the same network as the computer running
-   gbs-anywhere.
-2. On the grinder, open **Settings → Connectivity → Machine To Machine** and
-   enable **Generic WiFi**. Leave the other machines off.
-3. Set **Grouphead Selection** to **Grouphead 1** (or **All**). Grind-by-Sync
-   only learns from shots of the selected group, and gbs-anywhere is a
-   one-group machine.
-4. Enter the grinder's address (see above). The app now says to accept
-   gbs-anywhere on the grinder and shows a pairing code, on the Start tab
-   and in the grinder card under Status.
-5. On the grinder, in the same **Machine To Machine** menu, open **Generic
-   WiFi → Configuration** and tap **Start Pairing**. If you enabled Generic
-   WiFi after starting gbs-anywhere, give it up to a minute to notice.
-6. Within a few seconds **gbs-anywhere** shows up under **Available
-   devices**, with the same code as the app: tap **Accept Pairing**. If the
-   grinder's pairing times out first, tap **Start Pairing** again. The code
-   may change; the app always shows the current one.
-7. The Generic WiFi entry is now called **gbs-anywhere**, and the app shows
-   the grinder as **Ready** under Status. On the grinder, its **Diagnosis**
-   shows the activity status as on and group 1 as idle.
+Before you start, on the grinder:
 
-The E65W may freeze and restart right after **Accept Pairing**. Leave it and
-gbs-anywhere alone for 3 minutes, then see
-[The grinder restarts right after you accept](#if-pairing-doesnt-work).
+- Put it on the same network as the computer running gbs-anywhere.
+- Under **Machine To Machine → GBS COFFEE MACHINES**, leave the other
+  machines off.
+- Set **Grouphead Selection** to **Grouphead 1** (or **All**). Grind-by-Sync
+  only learns from shots of the selected group, and gbs-anywhere is a
+  one-group machine.
 
-![Pairing checklist: enable Generic WiFi and select Grouphead 1, save the grinder address in the app, start pairing on the grinder, match the code, accept pairing, and check Ready in the app.](https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/e65-pairing.svg)
+Then open the app on your phone, keep the phone at the grinder, and tap
+**Set up grinder ›** under System status on the Start tab. Choose
+**E65 / E80**. (If the address is already set, System status says
+**Grinder not set up**, or **Pairing** once the grinder shows a code: tap
+**Set up grinder ›** there, or **Set up** on the grinder card under
+Status.)
+
+The setup has five steps and uses the grinder's own menu names:
+
+1. **Connect the grinder.** Enter the grinder's IP address and tap
+   **Connect**. The app says whether it found the grinder.
+2. **Start pairing on the grinder.** From the main menu (the lower-left
+   button on the home screen), open **Connectivity → Machine To Machine →
+   GBS COFFEE MACHINES** and switch it on. The switch's name varies (just
+   **Enable**, **… Generic WiFi** or **… gbs-anywhere**); the line below it
+   says **Local WiFi connected**. Then open **Configuration** and tap
+   **Start Pairing**. While pairing runs, the grinder shows **Stop
+   Pairing** and **In progress**; if it shows **Timeout**, tap **Start
+   Pairing** again.
+3. **Accept device "gbs-anywhere".** Within a few seconds **gbs-anywhere**
+   shows up under **AVAILABLE DEVICES**, and the app shows its **Pairing
+   Code**. If the codes match, tap **Accept Pairing** on the grinder, then
+   **Accepted** in the app. If gbs-anywhere is listed more than once, accept
+   the entry with the app's code; it may be further down. If the codes
+   don't match, don't accept: the next attempt brings a new code.
+4. **Grinder restarts.** Don't touch the grinder now. Its pairing may show
+   **Timeout**, its screen freezes and the LED pulses red, then white while
+   it restarts and reconnects. This usually takes about 4 minutes. The app
+   counts down and goes on by itself; keep the page open.
+5. **Confirm the pairing.** On the grinder, open **Configuration**: once
+   paired, it shows the **Pairing ID**. Enter it in the app and tap
+   **Confirm this Pairing ID**. gbs-anywhere checks it with the grinder.
+
+Last, the app asks you to tap the back arrow on the grinder and check that
+**Status** under GBS COFFEE MACHINES says **On**. If it doesn't, the setup
+starts again at step 2.
+
+The setup follows what gbs-anywhere sees and what you answered, so a
+reload, or a phone that slept, picks up where you were.
+
+![Pairing checklist: enable Local WiFi and select Grouphead 1, enter the grinder address in the setup, start pairing on the grinder, match the code, accept pairing, and confirm the Pairing ID.](https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/e65-pairing.svg)
 
 *Pairing checklist; the code shown by your own app is the one to match on
 your grinder. This is a diagram, not a recording of the grinder display.*
 
 The pairing is saved next to the settings file (`grinder-pairing.json` in
-`/data`), so a restart needs no new pairing, and neither does a new address
-for the grinder.
+`/data` for Docker, `/var/lib/gbs-anywhere` for the Debian package), so a
+restart needs no new pairing, and neither does a new address for the
+grinder. The grinder card under Status shows the **Pairing ID**. To pair
+again, **Clear pairing** in its ⋮ menu opens the setup, which starts by
+clearing the pairing on the grinder.
 
 ## Make a recipe use Grind-by-Sync
 
@@ -111,12 +135,14 @@ Things to know:
 
 - **The shot window.** The grinder waits for the shot for up to 3 minutes
   after the grind, unless changed under **Status → Settings → Time to pull
-  the shot** (or with `--brew-timeout-s`). After that gbs-anywhere tells the
+  the shot** (or with `--shot-window-s`). After that gbs-anywhere tells the
   grinder the shot was cancelled.
 - **Grinding again first** cancels the shot the grinder was waiting for: the
   newer grind is the next shot.
-- **Shots of 10 s or less, or over 80 s, are ignored** by the grinder, as is
-  an aborted shot. Leaving the weight empty sends the recipe weight.
+- **The grinder only learns from a shot over 10 s and within 15 s of the
+  recipe's Brew Time** (for 28 s: over 13 s, up to 43 s; for 20 s: over
+  10 s, up to 35 s), and not from an aborted shot. Leaving the weight empty
+  sends the recipe weight.
 - **A short WiFi drop loses no shot.** A shot that cannot reach the grinder
   right away is retried for two minutes.
 - The **History** tab keeps the last 200 shots, with time, weight, target and
@@ -124,94 +150,109 @@ Things to know:
 
 ## If pairing doesn't work
 
-**The grinder restarts right after you accept.** The E65W with firmware
-V01.36 does: the screen freezes and the light pulses red, then white. Leave
-the grinder and gbs-anywhere alone. gbs-anywhere sends the grinder nothing
-for 3 minutes, because a request while the grinder starts up can make it
-lose the new pairing. Meanwhile the app says **No grinder connected**, with
-the reason under **Last error**: "if you have just accepted the pairing, it
-is restarting, so nothing is sent for 3 min". The same pause follows if the
-grinder goes to standby while the pairing code shows. Then open **Generic
-WiFi → Configuration** on the grinder:
+The setup handles most of this by itself and says what to do next. In
+short:
 
-- **A Pairing ID next to gbs-anywhere, and nothing left to accept:** the
-  pairing is made, but gbs-anywhere missed its ID. The app asks for it:
-  type it in and tap **Use this pairing ID**. gbs-anywhere checks it with
-  the grinder first, and the grinder card then shows **Ready**. The ID is
-  also under **Diagnosis**, after the serial number. `GRINDER_PAIRING_ID`
-  (`--grinder-pairing-id`) sets it from the command line, unchecked.
-- **Start Pairing and no gbs-anywhere entry:** the pairing was lost.
-  Switch the grinder off and on, also when it has just restarted by
-  itself. If Generic WiFi is off again (**Settings → Connectivity →
-  Machine To Machine**), switch it on. Then start pairing and accept once
-  more.
+**The grinder restarts right after you accept.** That is normal: the screen
+freezes and the LED pulses red, then white. Leave the grinder and
+gbs-anywhere alone. gbs-anywhere checks the pairing 30 s after you tap
+**Accepted** and sends the grinder nothing until then. When that check goes
+unanswered, it sends nothing for 3 minutes, because a request while the
+grinder starts up can make it lose the new pairing. Then it checks again.
+The setup waits with you and counts down. Then open **Configuration** on
+the grinder:
 
-Lost every time? Switch the grinder off and on right before you start
-pairing. If it is still lost, copy the lines around the accept from the
-log (**Log ›** in System status opens it; Copy replaces IP addresses) and
-open an issue with them; see [Still stuck](Installation#still-stuck).
+- **A Pairing ID next to gbs-anywhere:** the pairing is made. Enter that
+  number in step 5 of the setup. The ID is also under **Diagnosis**, after
+  the serial number. `GRINDER_PAIRING_ID` (`--grinder-pairing-id`) sets it
+  from the command line, unchecked.
+- **No Pairing ID:** the pairing wasn't kept, and it can't be brought back.
+  The setup says so and asks you to restart the grinder before the next
+  try: switch it off, wait 20 seconds, switch it on and wait until it is
+  back on the WiFi. That also clears the grinder's list of pairing
+  requests, so only the new one shows. The setup then starts again at step
+  2 with a new Pairing Code. **Enable** under GBS COFFEE MACHINES may be
+  off again after the restart: switch it on first.
 
-**The app asks for a pairing ID.** The grinder has gbs-anywhere paired, but
-gbs-anywhere does not know the ID: after the restart above, or when the
-data volume was lost. On the grinder, the **Pairing ID** is the first line
-of **Generic WiFi → Configuration**, and also under **Diagnosis** after the
-serial number. Type it into the app and tap **Use this pairing ID**.
+Pairing sometimes takes several tries. It seems to stick more easily on an
+idle grinder: don't grind right before or while you pair, and leave the
+grinder alone after you accept until it has fully started again. Once a
+pairing sticks, avoid **Clear Pairing**, as it means pairing anew.
 
-**gbs-anywhere never shows up under Available devices, or pairing times
-out.**
+Lost every time? Copy the lines around the accept from the log (**Log ›**
+in System status opens it; Copy replaces IP addresses) and open an issue
+with them; see [Still stuck](Installation#still-stuck).
 
-- Check that the app shows a pairing code. If it does not, the grinder
-  address is missing or wrong: check **Status → Settings → Grinder IP
-  address**. The app says when the grinder does not answer at all.
-- Check that Generic WiFi is enabled on the grinder.
+**You didn't tap Accepted in the app.** gbs-anywhere then checks the
+pairing every 40 s, and the setup keeps waiting for the tap. If the grinder
+hadn't accepted by the check, the setup says so: tap **Accept Pairing** on
+the grinder, then **Accepted** in the app again.
+
+**gbs-anywhere never shows up under AVAILABLE DEVICES, or the app shows no
+Pairing Code.**
+
+- Check that the app found the grinder in step 1. If it says it can't
+  reach the grinder, check the address and that the grinder is on.
+- Check that **Local WiFi connected** is switched on under GBS COFFEE
+  MACHINES, then tap **Start Pairing** again.
 - The computer and grinder must be on the same network. Guest networks and
   separated VLANs block the connection on port 30001.
-- If you enabled Generic WiFi after starting gbs-anywhere, give it up to a
-  minute, then tap **Start Pairing** again.
-- If the grinder was in standby or switched off while the pairing code
-  showed, gbs-anywhere leaves it alone for up to 3 minutes before it shows
-  up again.
+- If the grinder shows **Timeout** next to Start Pairing, its pairing search
+  ended: tap **Start Pairing** again.
+- A grinder that doesn't answer is tried again at least every 10 s while it
+  isn't paired, so the code follows soon after it answers again.
+
+**System status says "Grinder not set up" although the setup was done.** The
+grinder answers but turns the pairing down, as a grinder not set up for
+pairing does. Check **Local WiFi connected** under GBS COFFEE MACHINES,
+then run the setup again. Any
+other error while not paired shows as an error, with its detail and the
+way to the log.
 
 **The grinder has no "Xenia" option.** That option is the E64 WS's. Use
-**Generic WiFi**, as above.
+**Local WiFi** under **GBS COFFEE MACHINES**, as above.
 
 **The grinder's Diagnosis shows the activity status as off, or group 1 as
 unknown.** gbs-anywhere is not reaching the grinder. Check that it runs
-(the app opens), that the grinder address under Status is right, and the
-log for "not reachable".
+(the app opens), that the grinder address on the grinder card under Status
+is right, and the log for "not reachable".
 
-**Start over.** Tap **Clear Pairing** on the grinder, which also switches
-Generic WiFi off, and switch it on again under **Settings → Connectivity →
-Machine To Machine**. After about a minute gbs-anywhere asks to pair again
-by itself; accept it on the grinder as above.
+**Start over.** Tap **Clear pairing** in the grinder card's ⋮ menu under
+Status. The setup opens and takes you through clearing the pairing on the
+grinder (**Configuration → Clear Pairing**, at the very bottom) and pairing
+again. Clear Pairing can switch Local WiFi off on the grinder: switch it on
+again when the setup asks.
 
 ## If shots don't arrive
 
 **The app says "The grinder does not answer".** The grinder is off, in
 standby (for example on a schedule or a smart plug) or gone from the
-network. Nothing to do: gbs-anywhere reconnects by itself as soon as it can
-reach it. The log says once that the grinder is not reachable, and again
-when it is back. If the grinder is on and the app still says so, check the
-address under **Status → Settings → Grinder IP address**. If the grinder got
-a new IP address, enter it there; the pairing is kept. Give the grinder a
-DHCP reservation so it does not happen again.
+network. A grinder that doesn't answer within 15 s counts as not
+connected. Nothing to do: gbs-anywhere reconnects by itself as soon as it
+can reach it. The log says once that the grinder is not reachable, and
+again when it is back. If the grinder is on and the app still says so,
+check the address on the grinder card under **Status**. If the grinder got
+a new IP address, enter it with **Change IP address** in the card's ⋮ menu;
+the pairing is kept. Give the grinder a DHCP reservation so it does not
+happen again.
 
 **The app says "The grinder answers, but the connection is not working
-right now", or System status is yellow with "Grinder problem".** The
+right now", or System status is orange with "Grinder problem".** The
 grinder is reachable but refuses or does not understand the requests. When
-System status is yellow, only the last request failed, and shots can still
-be made. The last error is shown below the message; **Log ›** next to it
-opens the details. gbs-anywhere keeps trying. If it does not clear up
-within a few minutes, restart the grinder. If that does not help either,
-see [Still stuck](Installation#still-stuck).
+System status is orange, only the last request failed, and shots can still
+be made; the grinder card shows **Problem** and what went wrong. The last
+error is shown below the message; **Log ›** next to it opens the details.
+gbs-anywhere keeps trying. If it does not clear up within a few minutes,
+restart the grinder. If that does not help either, see
+[Still stuck](Installation#still-stuck).
 
-**The app says "The grinder no longer knows this gbs-anywhere".** The
-pairing was cleared on the grinder, which also switches Generic WiFi off.
-Switch it on again and accept the new pairing, as in **Start over** above.
+**The app says the grinder "no longer knows this gbs-anywhere".** The
+pairing was cleared on the grinder, which can also switch Local WiFi off.
+Pair again, as in **Start over** above.
 
 **The grind does not start a shot in the app.** Check that the recipe uses
-GbS, that Generic WiFi is the only machine enabled, and that **Grouphead
-Selection** is **Grouphead 1** or **All**.
+GbS, that gbs-anywhere is the only machine enabled under GBS COFFEE
+MACHINES, and that **Grouphead Selection** is **Grouphead 1** or **All**.
 
 **"Timeout: no shot within …".** The numbers came after the shot window, so
 the grinder was told to skip the shot. Raise **Time to pull the shot** under
@@ -226,9 +267,10 @@ has to cover the few seconds it needs to report.
 - Is GbS on in the recipe (**Enable GbS**)?
 - Was the shot close to the target? The grinder may count it as correct
   (**GbS Brew Time Tolerance**) and change little or nothing.
-- Shots of 10 s or less and over 80 s are ignored, as are aborted and
-  cancelled ones. The History tab shows how each shot ended, and the log
-  shows "grinder: sent …" for every shot that reached the grinder.
+- Was the shot within 15 s of the recipe's **Brew Time**, and over 10 s?
+  The grinder ignores other shots, as well as aborted and cancelled ones.
+  The History tab shows how each shot ended, and the log shows
+  "grinder: sent …" for every shot that reached the grinder.
 
 **The grinder adjusts too much: one shot is too fast, the next one
 chokes.** GbS can change the setting noticeably after a single shot, and the
