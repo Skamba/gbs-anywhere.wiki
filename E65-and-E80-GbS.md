@@ -74,7 +74,7 @@ The setup has five steps and uses the grinder's own menu names:
 4. **Grinder restarts.** Don't touch the grinder now. Its pairing may show
    **Timeout**, its screen freezes and the LED pulses red, then white while
    it restarts and reconnects. This usually takes about 4 minutes. The app
-   counts down and goes on by itself; keep the page open.
+   shows how long it has waited and goes on by itself; keep the page open.
 5. **Confirm the pairing.** On the grinder, open **Configuration**: once
    paired, it shows the **Pairing ID**. Enter it in the app and tap
    **Confirm this Pairing ID**. gbs-anywhere checks it with the grinder.
@@ -85,6 +85,18 @@ starts again at step 2.
 
 The setup follows what gbs-anywhere sees and what you answered, so a
 reload, or a phone that slept, picks up where you were.
+
+The first part, from choosing the grinder to the restart:
+
+<img src="https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/grinder-setup.webp" width="390" alt="Choose E65 / E80, enter the grinder's IP address, enable Local WiFi and start pairing on the grinder, compare the Pairing Code, accept on the grinder and tap Accepted; the grinder then restarts.">
+
+[View a still image](https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/grinder-setup.png).
+
+The second part, from the restart to the end (the wait is shortened):
+
+<img src="https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/grinder-setup-confirm.webp" width="390" alt="Leave the grinder alone while it restarts and the timer counts down, enter the Pairing ID the grinder shows, confirm that Status says On, and see Setup complete.">
+
+[View a still image](https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/grinder-setup-confirm.png).
 
 ![Pairing checklist: enable Local WiFi and select Grouphead 1, enter the grinder address in the setup, start pairing on the grinder, match the code, accept pairing, and confirm the Pairing ID.](https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/e65-pairing.svg)
 

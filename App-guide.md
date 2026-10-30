@@ -2,9 +2,7 @@ The Start, Status and History tabs put everyday controls on your phone.
 Open `http://<computer's IP>/` on the same network as gbs-anywhere, for
 example `http://192.168.1.20/`, and add it to your home screen.
 
-This guide follows the latest release, 0.4.0. The recordings were made
-with an earlier version, so a few screens look slightly different now; the
-written steps match 0.4.0. They show
+This guide and its recordings follow the latest release, 0.4.0. They show
 the real app at a phone viewport of **390 × 844 px**, captured at **2×**
 resolution. The animations use lossless WebP, displayed at 390 px wide;
 the PNG stills are also captured at 2×. Captions sit below the app, and a
@@ -27,7 +25,7 @@ hand needs no integration.
 3. Tap **Send**. Step 3 opens and stays open with the shot, the grinder's
    rating and what to expect next. The grinder adjusts for the next shot.
 
-<img src="https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/enter-shot.webp" width="390" alt="Enter a measured shot time and cup weight, tap Send, wait, and open step 3 to review the result.">
+<img src="https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/enter-shot.webp" width="390" alt="Enter a measured shot time and cup weight, tap Send, and see the result in step 3, which opens by itself.">
 
 [View a still image](https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/enter-shot.png).
 
@@ -35,7 +33,8 @@ The recording shows an E64 WS and uses **28 s / 36 g** as an example.
 The large app timer is time since the knob press or grind; enter the
 shot time you actually measured. Leaving Weight empty uses the recipe
 weight; a weight you typed stays for the next shot. The grinder ignores
-shots of 10 s or less and over 80 s.
+shots of 10 s or less, and also those over 80 s on an E64 WS, or more than
+15 s off the target time on an E65/E80 GbS.
 
 The step that is running, or the one that failed, opens by itself. A
 closed step shows what it came to under its title: the recipe target, the
@@ -47,9 +46,11 @@ not working, the app says so and shows the fields to type it in.
 
 ## Read the result
 
-Step 3 says whether the shot was too fast, too slow or on target, and what
-to expect next time. That is a guess: the grinder decides by itself, and
-may count a shot near the target as correct.
+With a target time, as an E65/E80 GbS sends it, step 3 says whether the
+shot was too fast, too slow or on target, and what to expect next time.
+That is a guess: the grinder decides by itself, and may count a shot near
+the target as correct. On an E64 WS, which sends no target time, step 3
+says the shot went to the grinder.
 
 After the grinder changes its setting, the next shot or two may still
 contain coffee ground at the old setting, as some stays inside the grinder.
@@ -98,7 +99,7 @@ History lists each shot the grinder asked for, grouped by day. Each one
 ended as:
 
 - **Success**: the time and weight were reported. A shot the grinder
-  ignores (10 s or less, over 80 s) says so.
+  ignores (see [Send a shot](#send-a-shot)) shows **Ignored**.
 - **Aborted**: by you, replaced by a newer grind, or the grinder address
   changed.
 - **Error**: for example, no shot within the shot window.
@@ -234,7 +235,7 @@ happens to the flags afterwards.
    replace IP addresses with placeholders. Review the copy for other
    personal details before posting it in a public issue.
 
-<img src="https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/view-log.webp" width="390" alt="Open Log on Status, review recent activity, toggle Warnings only, and restore all lines in dark mode.">
+<img src="https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/view-log.webp" width="390" alt="Open Log on Status, review recent activity, toggle Warnings only, and restore all lines.">
 
 [View a still image](https://raw.githubusercontent.com/wiki/Skamba/gbs-anywhere/images/view-log.png).
 
